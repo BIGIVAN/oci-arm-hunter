@@ -1,0 +1,15 @@
+[Unit]
+Description=Oracle ARM Always Free capacity hunter
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/opt/arm-hunter/hunt.sh
+Restart=on-failure
+RestartSec=300
+StandardOutput=append:/var/log/arm-hunter.log
+StandardError=inherit
+
+[Install]
+WantedBy=multi-user.target
